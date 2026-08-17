@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Ledger{% endblock %}
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="stat-row">
+  <div class="stat">
+    <div class="value">${{ "%.2f"|format(total_this_month) }}</div>
+    <div class="label">Spent this month</div>
+  </div>
+  <div class="stat">
+    <div class="value">${{ "%.2f"|format(total_all_time) }}</div>
+    <div class="label">Spent all time</div>
+  </div>
+  <div class="stat">
+    <div class="value">{{ recent_expenses|length }}</div>
+    <div class="label">Recent entries</div>
+  </div>
+</div>
+
+<div class="charts-row">
+  <div class="card">
+    <div class="card-title">Spending by category — this month</div>
+    <canvas id="categoryChart" height="220"></canvas>
+  </div>
+  <div class="card">
+    <div class="card-title">Last 6 months</div>
+    <canvas id="monthlyChart" height="220"></canvas>
+  </div>
+</div>
+
+{% if budget_status %}
+<div class="card">
+  <div class="card-title">Budgets this month</div>
+  {% for b in budget_status %}
+    <div style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.88rem;">
+        <span>{{ b.category }} {% if b.over %}<span class="badge over">over budget</span>{% endif %}</span>
+        <span class="mono">${{ "%.2f"|format(b.spent) }} / ${{ "%.2f"|format(b.limit) }}</span>
+      </div>
+      <div class="budget-bar-track">
+        <div class="budget-bar-fill {% if b.over %}over{% endif %}"
+             style="width: {{ [ (b.spent / b.limit * 100) if b.limit else 0, 100] | min }}%;"></div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-title">Recent expenses</div>
+  {% if recent_expenses %}
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Category</th><th class="amount">Amount</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      {% for e in recent_expenses %}
+      <tr>
+        <td>{{ e.date.strftime('%b %d, %Y') }}</td>
+        <td>{{ e.category }}</td>
+        <td class="amount">${{ "%.2f"|format(e.amount) }}</td>
+        <td>{{ e.notes or "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color: var(--ink-soft);">No expenses logged yet. <a href="{{ url_for('add_expense') }}">Add your first one</a>.</p>
+  {% endif %}
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script>
+  const forest = '#2F6F5E';
+  const gold = '#B8862F';
+  const coral = '#C1483A';
+  const ink = '#1C2321';
+  const palette = ['#2F6F5E', '#B8862F', '#C1483A', '#5C7A99', '#8B6F9E', '#A3A16B', '#4B534F', '#D9A05B'];
+
+  new Chart(document.getElementById('categoryChart'), {
+    type: 'doughnut',
+    data: {
+      labels: {{ category_labels|tojson }},
+      datasets: [{
+        data: {{ category_values|tojson }},
+        backgroundColor: palette,
+        borderColor: '#FFFFFF',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'IBM Plex Sans' } } } }
+    }
+  });
+
+  new Chart(document.getElementById('monthlyChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ monthly_labels|tojson }},
+      datasets: [{
+        label: 'Spent',
+        data: {{ monthly_values|tojson }},
+        backgroundColor: forest,
+        borderRadius: 3
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, grid: { color: '#EDEAE0' } }, x: { grid: { display: false } } }
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #F6F5F0;
+  --paper-raised: #FFFFFF;
+  --ink: #1C2321;
+  --ink-soft: #4B534F;
+  --rule: #D9D4C6;
+  --forest: #2F6F5E;
+  --forest-dark: #234F42;
+  --gold: #B8862F;
+  --coral: #C1483A;
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  margin: 0 0 0.4em 0;
+  letter-spacing: -0.01em;
+}
+
+.mono, .amount, td.amount, th.amount {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+a { color: var(--forest); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Top bar: ledger header ---- */
+.topbar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px 32px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 3px double var(--gold);
+}
+
+.topbar .brand {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.topbar .brand span { color: var(--gold); }
+
+.topbar nav a {
+  color: var(--paper);
+  margin-left: 22px;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.topbar nav a:hover { color: var(--gold); text-decoration: none; }
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* ---- Flash messages ---- */
+.flash {
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  border-left: 4px solid var(--forest);
+  background: var(--paper-raised);
+  font-size: 0.9rem;
+}
+.flash.danger { border-color: var(--coral); }
+.flash.success { border-color: var(--forest); }
+.flash.info { border-color: var(--gold); }
+
+/* ---- Cards, ledger-style with dashed receipt edges ---- */
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+
+.card-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.stat-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  flex: 1;
+  min-width: 180px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  position: relative;
+}
+
+.stat .value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--forest-dark);
+}
+
+.stat .label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.charts-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.charts-row .card { flex: 1; min-width: 280px; }
+
+/* ---- Tables ---- */
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+}
+td.amount, th.amount { text-align: right; }
+tr:hover td { background: #FBFAF6; }
+
+.row-actions a { margin-right: 10px; font-size: 0.82rem; }
+.row-actions form { display: inline; }
+.row-actions button {
+  background: none; border: none; color: var(--coral);
+  font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  padding: 0;
+}
+.row-actions button:hover { text-decoration: underline; }
+
+/* ---- Forms ---- */
+label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin: 14px 0 5px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.92rem;
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--forest);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.btn:hover { background: var(--forest-dark); text-decoration: none; }
+.btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+
+.filter-bar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+.filter-bar > div { flex: 1; min-width: 140px; }
+.filter-bar label { margin-top: 0; }
+
+.badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #EDEAE0;
+  color: var(--ink-soft);
+}
+.badge.over { background: #F6E2DE; color: var(--coral); }
+
+.budget-bar-track {
+  background: #EDEAE0;
+  border-radius: 20px;
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.budget-bar-fill { height: 100%; background: var(--forest); }
+.budget-bar-fill.over { background: var(--coral); }
+
+.auth-wrap {
+  max-width: 380px;
+  margin: 80px auto;
+  padding: 32px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.auth-wrap h1 { text-align: center; }
+.auth-switch { text-align: center; margin-top: 16px; font-size: 0.88rem; }

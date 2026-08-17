@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Budgets — Ledger{% endblock %}
+{% block content %}
+
+<h1>Budgets</h1>
+<p style="color: var(--ink-soft);">Set a monthly limit per category. The dashboard flags any category that goes over.</p>
+
+<div class="card" style="max-width: 420px;">
+  <form method="POST">
+    <label for="category">Category</label>
+    <select name="category" id="category">
+      {% for c in categories %}
+      <option value="{{ c }}">{{ c }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="monthly_limit">Monthly limit</label>
+    <input type="number" step="0.01" min="0" name="monthly_limit" id="monthly_limit" required>
+
+    <button type="submit" class="btn">Save budget</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-title">Current budgets</div>
+  {% if budgets %}
+  <table>
+    <thead><tr><th>Category</th><th class="amount">Monthly limit</th></tr></thead>
+    <tbody>
+      {% for b in budgets %}
+      <tr>
+        <td>{{ b.category }}</td>
+        <td class="amount">${{ "%.2f"|format(b.monthly_limit) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color: var(--ink-soft);">No budgets set yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

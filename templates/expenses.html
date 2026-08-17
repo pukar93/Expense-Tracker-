@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Expenses — Ledger{% endblock %}
+{% block content %}
+
+<h1>Expenses</h1>
+
+<form method="GET" class="filter-bar">
+  <div>
+    <label for="category">Category</label>
+    <select name="category" id="category">
+      <option value="">All</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {% if c == selected_category %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="start">From</label>
+    <input type="date" name="start" id="start" value="{{ start }}">
+  </div>
+  <div>
+    <label for="end">To</label>
+    <input type="date" name="end" id="end" value="{{ end }}">
+  </div>
+  <div style="flex: 0;">
+    <button type="submit" class="btn" style="margin-top:0;">Filter</button>
+  </div>
+  <div style="flex: 0;">
+    <a href="{{ url_for('export_csv') }}" class="btn secondary" style="margin-top:0; display:inline-block;">Export CSV</a>
+  </div>
+</form>
+
+<div class="card">
+  <div class="card-title">Total for this view: <span class="mono">${{ "%.2f"|format(total) }}</span></div>
+  {% if expenses %}
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Category</th><th class="amount">Amount</th><th>Notes</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for e in expenses %}
+      <tr>
+        <td>{{ e.date.strftime('%b %d, %Y') }}</td>
+        <td>{{ e.category }}</td>
+        <td class="amount">${{ "%.2f"|format(e.amount) }}</td>
+        <td>{{ e.notes or "—" }}</td>
+        <td class="row-actions">
+          <a href="{{ url_for('edit_expense', expense_id=e.id) }}">Edit</a>
+          <form method="POST" action="{{ url_for('delete_expense', expense_id=e.id) }}"
+                onsubmit="return confirm('Delete this expense?');">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color: var(--ink-soft);">No expenses match this filter.</p>
+  {% endif %}
+</div>
+{% endblock %}

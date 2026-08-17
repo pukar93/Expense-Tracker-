@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{% if expense %}Edit{% else %}Add{% endif %} expense — Ledger{% endblock %}
+{% block content %}
+
+<h1>{% if expense %}Edit expense{% else %}Add expense{% endif %}</h1>
+
+<div class="card" style="max-width: 420px;">
+  <form method="POST">
+    <label for="amount">Amount</label>
+    <input type="number" step="0.01" min="0" name="amount" id="amount"
+           value="{{ expense.amount if expense else '' }}" required>
+
+    <label for="category">Category</label>
+    <select name="category" id="category">
+      {% for c in categories %}
+      <option value="{{ c }}" {% if expense and expense.category == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="date">Date</label>
+    <input type="date" name="date" id="date"
+           value="{{ expense.date.isoformat() if expense else '' }}" required>
+
+    <label for="notes">Notes</label>
+    <textarea name="notes" id="notes" rows="3">{{ expense.notes if expense else '' }}</textarea>
+
+    <button type="submit" class="btn">{% if expense %}Save changes{% else %}Add expense{% endif %}</button>
+    <a href="{{ url_for('expenses') }}" class="btn secondary">Cancel</a>
+  </form>
+</div>
+
+<script>
+  // Default the date field to today when adding a new expense
+  const dateField = document.getElementById('date');
+  if (!dateField.value) {
+    dateField.value = new Date().toISOString().split('T')[0];
+  }
+</script>
+{% endblock %}
